@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080609">
+    <title>Uma surpresa...</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+    <main id="opening">
+        <img
+            src="/images/optimized/abertura.webp"
+            alt="Uma coruja sob a luz da lua"
+            class="opening-image"
+        >
+    </main>
+
+    <section id="door-scene" class="hidden">
+
+        <img
+            src="/images/optimized/porta.webp"
+            alt="Uma antiga porta de madeira"
+            class="door-image"
+        >
+
+        <img
+            src="/images/optimized/porta-aberta.webp"
+            alt="Uma passagem aberta para um corredor iluminado"
+            class="door-image door-open-image"
+            id="open-door-image"
+        >
+
+        <div class="door-overlay">
+            <h1>Uma surpresa te espera...</h1>
+
+            <button id="enter-button">
+                Não deveria clicar aqui...
+            </button>
+
+            <p id="door-message" class="hidden">
+                Você não deveria ter chegado até aqui...
+            </p>
+        </div>
+    </section>
+
+
+
+    <main id="birthday-page" class="hidden">
+
+        <header class="birthday-header">
+            <p class="eyebrow">UMA DATA ESPECIAL</p>
+
+            <h1>Feliz Aniversário, Lud!</h1>
+
+            <p class="birthday-date">28 de dezembro de 2026</p>
+        </header>
+        <nav class="secret-navigation">
+            <button
+                id="inventory-access"
+                class="inventory-access locked"
+                type="button"
+            >
+                <span class="inventory-icon">🔒</span>
+                <span class="inventory-text">
+                    <strong>INVENTÁRIO</strong>
+                    <small>Arquivo de descobertas</small>
+                </span>
+                <span class="inventory-status">BLOQUEADO</span>
+            </button>
+        </nav>
+        <section class="birthday-letter">
+            <div class="letter-decoration">✦</div>
+
+            <h2>Para Ludmilla </h2>
+
+            <p>
+                Hoje é seu dia, e eu queria aproveitar para te dizer
+                algumas coisas que talvez eu não fale tanto quanto deveria...
+            </p>
+
+            <p>
+                Uma coisa que quero agradecer é por você ser exatamente
+                quem é. Seu jeito de conversar com todo mundo, sua
+                personalidade e essa quantidade infinita de fandoms
+                fazem você ser uma pessoa muito única.
+            </p>
+
+            <p>
+                Gosto de como você consegue deixar o ambiente mais
+                divertido e de como sua presença faz diferença no
+                nosso grupo. Você é praticamente o coração dele!
+            </p>
+
+            <p>
+                Espero que nunca perca esse seu jeito espontâneo,
+                curioso e cheio de personalidade.
+            </p>
+
+            <p>
+                Sua amizade é importante para mim. Feliz aniversário,
+                Lud! 
+            </p>
+
+            <div class="letter-signature">Com carinho </div>
+
+<button
+    id="hunter-secret"
+    class="hunter-secret"
+    type="button"
+    aria-label="Investigar símbolo da Associação Hunter"
+>
+    ✦
+</button>
+
+<button
+    type="button"
+    id="owl-secret"
+    class="owl-secret"
+    aria-label="Elemento decorativo"
+>
+    <img
+        src="/images/optimized/coruja.webp"
+        alt=""
+        class="letter-owl"
+    >
+</button>
+
+<p id="owl-secret-message" class="owl-secret-message hidden">
+    ✦ Uma evidência foi encontrada...
+</p>
+         </section>
+
+        <section class="soundtrack-section">
+
+            <p class="soundtrack-label">UMA EXPERIÊNCIA MUSICAL</p>
+
+            <h2 class="soundtrack-title">After Hours</h2>
+
+            <p class="soundtrack-description">
+                Algumas músicas conseguem transformar momentos
+                simples em lembranças especiais.
+            </p>
+
+            <div class="soundtrack-layout">
+
+                <div class="soundtrack-art">
+                    <div class="art-moon"></div>
+
+                    <h3 class="art-title">AFTER<br>HOURS</h3>
+
+                    <div class="art-rose">✿</div>
+
+                    <p>THE NIGHT ISN'T OVER</p>
+                </div>
+
+                <div class="music-card">
+
+                    <div class="music-card-heading">
+                        <span>FAIXA ESPECIAL</span>
+                        <span>01 / 01</span>
+                    </div>
+
+                    <h3>São Paulo</h3>
+
+                    <p class="music-artist">
+                        The Weeknd feat. Anitta
+                    </p>
+
+                    <div class="music-player">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/AQ5NlI-SJR0"
+                            title="São Paulo — The Weeknd e Anitta"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <p class="music-note">
+                        Dê o play e aproveite esse momento.
+                    </p>
+
+                </div>
+
+            </div>
+           <button id="deathnote-secret" class="deathnote-secret"
+    type="button"
+    aria-label="Investigar caderno misterioso"
+    title="Uma pista escondida">
+    <img src="/images/optimized/death-note-clean.webp" alt="" class="deathnote-image">
+</button>
+
+<button id="gaara-secret" class="gaara-secret"
+    type="button" aria-label="Investigar símbolo de areia">
+    愛
+</button> 
+</section>
+</main>
+
+<section id="deathnote-scene" class="deathnote-scene hidden">
+    <div class="deathnote-scene-header">
+        <span>ARQUIVO CONFIDENCIAL</span>
+        <button id="deathnote-exit" type="button" aria-label="Fechar">
+            ×
+        </button>
+    </div>    
+<div class="deathnote-table">
+    <div id="deathnote-book" class="deathnote-book">
+        <div class="deathnote-cover">
+            <img src="/images/optimized/death-note-clean.webp" alt="Caderno misterioso">
+        </div>
+    </div>
+
+    
+<div id="deathnote-page" class="deathnote-page">
+    <div id="deathnote-first-page">
+        <p>DEATH NOTE</p>
+        <h2>Uma nova investigação começou.</h2>
+        <p>Escreva um nome para descobrir o próximo segredo.</p>
+
+        <input
+            id="deathnote-name"
+            type="text"
+            placeholder="Digite um nome..."
+            maxlength="30"
+            autocomplete="off"
+        >
+
+        <button id="deathnote-confirm" type="button">
+            CONFIRMAR
+        </button>
+    </div>
+
+    
+    <div id="deathnote-second-page" class="hidden">
+        <p>DEATH NOTE — ARQUIVO 02</p>
+        <h2>Você caiu na minha investigação.</h2>
+        <p id="deathnote-response"></p>
+        <p>— Kira</p>
+
+        <button id="deathnote-investigate" type="button">
+            INVESTIGAR MAIS
+        </button>
+    </div>
+
+    <div id="deathnote-third-page" class="hidden">
+        <p>ARQUIVO FINAL — 03</p>
+        <h2>Uma última observação...</h2>
+        <p>
+            Nem mesmo L conseguiu descobrir todos os segredos
+            deste caderno. Mas você chegou até aqui.
+        </p>
+        <p>— Light Yagami</p>
+        <p>✦ Fim do arquivo.</p>
+    </div>
+
+</div>
+
+</div>
+
+
+    <p id="deathnote-scene-message">
+        Um caderno foi encontrado...
+    </p>
+
+    <button id="deathnote-open" type="button">
+        ABRIR CADERNO
+    </button>
+</section>
+
+<!-- INVENTÁRIO DE INVESTIGAÇÃO -->
+<section id="inventory-panel" class="inventory-panel hidden">
+
+            <header class="inventory-header">
+                <p class="inventory-eyebrow">ARQUIVO CONFIDENCIAL</p>
+
+                <h2>Arquivo de Evidências</h2>
+
+                <p>
+                    Cada descoberta revela uma parte desta investigação.
+                </p>
+            </header>
+
+            <div class="inventory-progress">
+    <span>DESCOBERTAS REGISTRADAS</span>
+    <strong id="inventory-counter">0 / 36</strong>
+</div>
+
+<div class="inventory-progress-track">
+    <div id="inventory-progress-fill"></div>
+</div>
+
+            <div
+                id="inventory-grid"
+                class="inventory-grid"
+                aria-label="Coleção de evidências"
+            ></div>
+
+            <div id="evidence-details" class="evidence-details">
+                <span class="evidence-symbol">?</span>
+                <h3>Nenhuma evidência selecionada</h3>
+                <p>
+                    As descobertas encontradas durante a exploração
+                    aparecerão neste arquivo.
+                </p>
+            </div>
+
+            <button id="inventory-close" type="button">
+                VOLTAR À INVESTIGAÇÃO
+            </button>
+
+        </section>
+
+<!-- DESAFIO: DEFESA ABSOLUTA -->
+<section id="gaara-scene" class="gaara-scene hidden">
+    <button id="gaara-exit" class="gaara-exit" type="button">×</button>
+
+    <div class="gaara-content">
+        <p class="gaara-eyebrow">SUNAGAKURE — MISSÃO SECRETA</p>
+
+        <h2>DEFESA ABSOLUTA</h2>
+
+        <p id="gaara-description">
+            A areia começou a se mover...
+            O Quinto Kazekage deixou três enigmas.
+            Resolva-os para provar seu domínio.
+        </p>
+
+        <div class="gaara-progress">
+            <span id="gaara-progress">ETAPA 1 DE 3</span>
+        </div>
+
+        <div id="gaara-challenge">
+            <h3 id="gaara-question-title">O primeiro enigma</h3>
+
+            <p id="gaara-question">
+                Qual é a principal função da areia automática de Gaara?
+            </p>
+
+            <div id="gaara-options" class="gaara-options">
+                <button class="gaara-option" type="button" data-answer="a">
+                    A) Atacar qualquer pessoa
+                </button>
+
+                <button class="gaara-option" type="button" data-answer="b">
+                    B) Proteger Gaara automaticamente
+                </button>
+
+                <button class="gaara-option" type="button" data-answer="c">
+                    C) Criar tempestades
+                </button>
+            </div>
+
+            <p id="gaara-feedback" aria-live="polite"></p>
+            <button id="gaara-next" class="hidden" type="button">
+                PRÓXIMO ENIGMA
+            </button>
+        </div>
+
+        <div id="gaara-result" class="hidden">
+            <h3>DEFESA ABSOLUTA CONQUISTADA</h3>
+            <p>A verdadeira força não está apenas em vencer, mas em proteger.</p>
+            <p>O legado do Kazekage agora faz parte da sua coleção.</p>
+        </div>
+    </div>
+</section>
+
+<!-- EXAME HUNTER -->
+<section id="hunter-scene" class="hunter-scene hidden">
+
+    <button id="hunter-exit" type="button" aria-label="Fechar">
+        ×
+    </button>
+
+    <div class="hunter-content">
+
+        <p>ASSOCIAÇÃO HUNTER</p>
+        <h2>EXAME HUNTER</h2>
+
+        <p id="hunter-description">
+            Três desafios separam você da licença oficial.
+            Está preparada para começar?
+        </p>
+
+        <div id="hunter-challenge">
+            <span id="hunter-progress">DESAFIO 1 DE 3</span>
+
+            <h3 id="hunter-question-title">Primeiro desafio</h3>
+
+            <p id="hunter-question"></p>
+
+            <div id="hunter-options"></div>
+
+            <p id="hunter-feedback" aria-live="polite"></p>
+
+            <button id="hunter-next" class="hidden" type="button">
+                PRÓXIMO DESAFIO
+            </button>
+        </div>
+
+        <div id="hunter-result" class="hidden">
+            <h3>LICENÇA HUNTER CONQUISTADA!</h3>
+            <p>Ludmilla agora é uma Hunter oficial.</p>
+
+            <img
+                src="/images/optimized/hunter-license-ludmilla.webp"
+                alt="Licença Hunter oficial de Ludmilla"
+                class="hunter-license-image"
+            >
+        </div>
+
+    </div>
+</section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

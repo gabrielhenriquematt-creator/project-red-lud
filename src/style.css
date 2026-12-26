@@ -1,0 +1,2473 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #080609;
+    color: #E8D9D5;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+#opening {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.opening-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: cinematicZoom 18s ease-in-out forwards;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#door-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #080609;
+    animation: sceneAppear 2s ease both;
+}
+
+.door-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: doorZoom 25s ease-in-out forwards;
+}
+
+.door-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 22px;
+    padding: 40px 20px 12vh;
+    text-align: center;
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(8, 4, 7, 0.2) 65%,
+        rgba(8, 4, 7, 0.85) 100%
+    );
+}
+
+.door-overlay h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 42px);
+    font-weight: normal;
+    color: #f0dede;
+    text-shadow: 0 3px 15px #000;
+}
+
+#enter-button {
+    padding: 15px 24px;
+    border: 1px solid #84404b;
+    border-radius: 3px;
+    background: rgba(72, 13, 25, 0.92);
+    color: #f0dede;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .3s, transform .3s;
+}
+
+#enter-button:hover {
+    background: #721a2b;
+    transform: scale(1.03);
+}
+
+@keyframes cinematicZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+@keyframes doorZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+}
+
+@keyframes sceneAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .door-image {
+        object-position: center;
+    }
+
+    .door-overlay {
+        padding-bottom: 10vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+    }
+}
+
+#door-message {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: rgba(5, 3, 5, 0.96);
+    color: #e8d9d5;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 5vw, 36px);
+    line-height: 1.5;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#door-message.visible {
+    opacity: 1;
+}
+#door-scene.door-dark .door-image {
+    filter: brightness(0.15);
+    transition: filter 3s ease;
+}
+/* Transição entre porta fechada e aberta */
+
+.door-image {
+    transition:
+        opacity 2.5s ease,
+        filter 3s ease;
+}
+
+.door-open-image {
+    opacity: 0;
+}
+
+#door-scene.door-opening .door-image:not(.door-open-image) {
+    opacity: 0;
+}
+
+#door-scene.door-opening .door-open-image {
+    opacity: 1;
+}
+
+/* =================================
+   PÁGINA PRINCIPAL — ANIVERSÁRIO
+================================= */
+
+#birthday-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 55px 22px 80px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #481522 0%, transparent 55%),
+        linear-gradient(145deg, #16090D, #080609 75%);
+    color: #E8D9D5;
+    scrollbar-color: #71303D #10080B;
+}
+
+.birthday-header {
+    position: relative;
+    max-width: 750px;
+    margin: 0 auto 55px;
+    padding: 35px 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(184, 74, 90, 0.45);
+}
+
+.eyebrow {
+    margin-bottom: 18px;
+    color: #B84A5A;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.birthday-header h1 {
+    font-size: clamp(32px, 7vw, 58px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: #F0DEDC;
+    text-shadow: 0 3px 20px rgba(184, 74, 90, 0.2);
+}
+
+.birthday-date {
+    margin-top: 18px;
+    color: #C18B91;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* Carta principal */
+
+.birthday-letter {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 45px clamp(24px, 6vw, 55px);
+    background:
+        linear-gradient(rgba(232, 217, 213, 0.97), rgba(218, 197, 190, 0.97));
+    color: #32151B;
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(184, 74, 90, 0.25);
+    transform: rotate(-0.4deg);
+}
+
+.letter-decoration {
+    margin-bottom: 70px;
+    color: #8B172B;
+    font-size: 25px;
+    text-align: center;
+}
+
+.birthday-letter h2 {
+    margin-bottom: 28px;
+    font-size: 27px;
+    font-weight: normal;
+    text-align: center;
+    color: #651D2A;
+}
+
+.birthday-letter p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.letter-signature {
+    margin-top: 35px;
+    color: #8B172B;
+    font-size: 18px;
+    font-style: italic;
+    text-align: right;
+}
+
+/* Ajustes para celular */
+
+@media (max-width: 600px) {
+    #birthday-page {
+        padding: 35px 16px 60px;
+    }
+
+    .birthday-header {
+        margin-bottom: 35px;
+        padding: 25px 8px;
+    }
+
+    .birthday-letter {
+        padding: 35px 24px;
+    }
+
+    .birthday-letter p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+}
+
+/* =================================
+   REFINAMENTO DA CARTA
+================================= */
+
+.birthday-letter {
+    position: relative;
+    isolation: isolate;
+    transform: rotate(-0.15deg);
+
+    background:
+        radial-gradient(ellipse at 12% 15%,
+            rgba(139, 23, 43, 0.08), transparent 35%),
+        radial-gradient(ellipse at 90% 85%,
+            rgba(139, 23, 43, 0.07), transparent 30%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(80, 40, 35, 0.018) 0px,
+            rgba(80, 40, 35, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        linear-gradient(135deg, #F0E3D6, #E5D2C5);
+
+    border: 1px solid rgba(111, 49, 53, 0.35);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 5px 15px rgba(0, 0, 0, 0.2),
+        inset 0 0 35px rgba(113, 48, 39, 0.08);
+}
+
+/* Moldura interna */
+
+.birthday-letter::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    z-index: -1;
+    border: 1px solid rgba(139, 23, 43, 0.25);
+    pointer-events: none;
+}
+
+/* Pequeno detalhe ornamental */
+
+.letter-decoration {
+    position: relative;
+    font-size: 27px;
+    color: #8B172B;
+    text-shadow: 0 1px 2px rgba(139, 23, 43, 0.2);
+}
+
+.birthday-letter h2 {
+    letter-spacing: 0.5px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(139, 23, 43, 0.2);
+}
+
+.birthday-letter p {
+    color: #3B2022;
+    text-align: left;
+}
+
+.letter-signature {
+    padding-top: 18px;
+    border-top: 1px solid rgba(139, 23, 43, 0.2);
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+/* Fundo com profundidade */
+
+#birthday-page {
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(110, 27, 45, 0.18),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(72, 13, 25, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(145deg, #16090D, #080609 75%);
+}
+
+/* Moldura interna corrigida */
+
+.birthday-letter::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    z-index: 0;
+    border: 1px solid rgba(139, 23, 43, 0.38);
+    pointer-events: none;
+}
+
+/* Conteúdo acima da moldura */
+
+.birthday-letter > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Detalhes ornamentais nos cantos */
+
+.birthday-letter::after {
+    content: "✦";
+    position: absolute;
+    right: 25px;
+    top: 19px;
+    color: rgba(139, 23, 43, 0.65);
+    font-size: 15px;
+    z-index: 1;
+}
+
+/* =================================
+   CABEÇALHO — IDENTIDADE GÓTICA
+================================= */
+
+.birthday-header {
+    padding-top: 48px;
+    padding-bottom: 38px;
+    border-bottom: 0;
+}
+
+/* Ornamento superior */
+
+.birthday-header::before {
+    content: "✦  ❧  ✦";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #B84A5A;
+    font-size: 19px;
+    letter-spacing: 8px;
+    white-space: nowrap;
+}
+
+/* Linha ornamental inferior */
+
+.birthday-header::after {
+    content: "◆";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 15px;
+    background: #16090D;
+    color: #B84A5A;
+    font-size: 12px;
+}
+
+.eyebrow {
+    color: #C18B91;
+    font-size: 10px;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+.birthday-header h1 {
+    color: #E8D9D5;
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 7vw, 58px);
+    font-weight: normal;
+    line-height: 1.2;
+    text-shadow:
+        0 2px 3px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(184, 74, 90, 0.18);
+}
+
+.birthday-date {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 18px;
+    border-top: 1px solid rgba(184, 74, 90, 0.35);
+    border-bottom: 1px solid rgba(184, 74, 90, 0.35);
+    color: #C18B91;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   FUNDO — TEXTURA DE LIVRO ANTIGO
+================================= */
+
+#birthday-page {
+    isolation: isolate;
+}
+
+#birthday-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 12% 18%,
+            rgba(184, 74, 90, 0.13) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 88% 42%,
+            rgba(184, 74, 90, 0.10) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 20% 78%,
+            rgba(184, 74, 90, 0.09) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(0, 0, 0, 0.24) 100%
+        );
+
+    background-size:
+        90px 110px,
+        130px 150px,
+        170px 190px,
+        100% 100%;
+}
+
+#birthday-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* CORUJA DECORATIVA DA CARTA */
+.letter-owl {
+    display: block;
+    width: 50px;
+    max-width: 50px;
+    height: auto;
+    object-fit: contain;
+    margin: 12px 0 0 auto;
+}
+  /* =================================
+   AFTER HOURS — IDENTIDADE MUSICAL
+================================= */
+
+.soundtrack-section {
+    position: relative;
+    max-width: 1100px;
+    margin: 100px auto 80px;
+    padding: 55px 35px;
+    overflow: visible;
+    background:
+        radial-gradient(ellipse at 15% 75%, rgba(139, 0, 25, .28), transparent 45%),
+        linear-gradient(145deg, #100407, #050304 75%);
+    border: 1px solid rgba(184, 40, 60, .45);
+    box-shadow: 0 20px 65px rgba(0, 0, 0, .5);
+    isolation: isolate;
+}
+
+.soundtrack-section::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(184, 40, 60, .25);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.soundtrack-label {
+    color: #C18B91;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 7px;
+    margin-bottom: 18px;
+}
+
+.soundtrack-title {
+    color: #E8D9D5;
+    text-align: center;
+    font-size: clamp(42px, 8vw, 82px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-shadow: 0 0 25px rgba(184, 30, 50, .3);
+}
+
+.soundtrack-description {
+    max-width: 520px;
+    margin: 20px auto 45px;
+    color: #C9AAA9;
+    text-align: center;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.soundtrack-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 40px;
+}
+
+/* Capa ilustrativa */
+
+.soundtrack-art {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 55% 40%, #A20E26 0%, #500713 30%, transparent 65%),
+        linear-gradient(145deg, #23050C, #080305 75%);
+    border: 1px solid rgba(190, 70, 80, .35);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .5);
+}
+
+.art-moon {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #D83B4D, #850D22 65%, #36030D);
+    box-shadow: 0 0 55px rgba(190, 10, 35, .4);
+}
+
+.art-title {
+    position: relative;
+    z-index: 1;
+    color: #E8D9D5;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+.art-rose {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    color: #26030A;
+    font-size: 110px;
+    opacity: .8;
+}
+
+.soundtrack-art p {
+    position: relative;
+    z-index: 1;
+    color: #C18B91;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+/* Cartão da música */
+
+.music-card {
+    .music-card {
+    position: relative;
+    padding: 30px;
+    background: rgba(10, 5, 7, .8);
+    border: 1px solid rgba(184, 40, 60, .6);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .4);
+}
+    padding: 30px;
+    background: rgba(10, 5, 7, .8);
+    border: 1px solid rgba(184, 40, 60, .6);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .4);
+}
+
+.music-card-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 15px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(184, 40, 60, .4);
+    color: #C18B91;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.music-card h3 {
+    color: #E8D9D5;
+    font-size: 38px;
+    font-weight: normal;
+}
+
+.music-artist {
+    margin: 5px 0 25px;
+    color: #C18B91;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.music-player {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #10090C;
+    border: 1px solid rgba(184, 40, 60, .3);
+}
+
+.music-player iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.music-note {
+    margin-top: 15px;
+    color: #C18B91;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Adaptação para celular */
+
+@media (max-width: 700px) {
+    .soundtrack-section {
+        margin: 65px auto;
+        padding: 40px 22px;
+    }
+
+    .soundtrack-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .soundtrack-art {
+        min-height: 300px;
+    }
+
+    .art-moon {
+        width: 180px;
+        height: 180px;
+    }
+
+/* Ajuste da abertura para celulares */
+/* Ajuste da abertura para celulares */
+@media (max-width: 600px) {
+    .opening-image {
+        object-fit: contain;
+        object-position: center;
+        background: #080609;
+    }
+}
+
+}
+/* INVENTÁRIO — ARQUIVO DE INVESTIGAÇÃO */
+
+.secret-navigation {
+    width: min(90%, 520px);
+    margin: 30px auto 55px;
+}
+
+.inventory-access {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    text-align: left;
+    color: #E8D9D5;
+    background: linear-gradient(120deg, #1B0B10, #10090C);
+    border: 1px solid rgba(184, 74, 90, .4);
+    border-left: 4px solid #8B172B;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.inventory-access:hover {
+    border-color: #B84A5A;
+    background: #241017;
+}
+
+.inventory-icon {
+    font-size: 26px;
+}
+
+.inventory-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.inventory-text strong {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.inventory-text small {
+    color: #B88D92;
+    font-size: 11px;
+}
+
+.inventory-status {
+    margin-left: auto;
+    color: #B84A5A;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 500px) {
+    .inventory-access {
+        gap: 10px;
+        padding: 14px 10px;
+    }
+
+    .inventory-status {
+        font-size: 8px;
+    }
+}
+/* INVENTÁRIO — PAINEL DE INVESTIGAÇÃO */
+
+.inventory-panel {
+    width: min(92%, 850px);
+    margin: 70px auto;
+    padding: 35px;
+    color: #E8D9D5;
+    background: linear-gradient(145deg, #1B0B10, #0D080A);
+    border: 1px solid rgba(184, 74, 90, .35);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .4);
+    max-height: 85vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.inventory-header {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(184, 74, 90, .25);
+}
+
+.inventory-eyebrow {
+    color: #B84A5A;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.inventory-header h2 {
+    margin: 12px 0;
+    font-size: clamp(24px, 5vw, 34px);
+    letter-spacing: 1px;
+}
+
+.inventory-header > p:last-child {
+    color: #B88D92;
+    font-size: 13px;
+}
+
+.inventory-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 16px;
+    color: #B88D92;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.inventory-progress strong {
+    color: #E8D9D5;
+    font-size: 13px;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.evidence-slot {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #8B5961;
+    background: linear-gradient(145deg, #1B1014, #0C080A);
+    border: 1px solid rgba(184, 74, 90, .18);
+    border-radius: 5px;
+    font-size: 22px;
+    transition: .25s ease;
+}
+
+.evidence-slot.unlocked {
+    color: #E8D9D5;
+    border-color: rgba(184, 74, 90, .65);
+    background: linear-gradient(145deg, #35131D, #180B10);
+    cursor: pointer;
+    box-shadow: inset 0 0 18px rgba(184, 74, 90, .08);
+}
+
+.evidence-slot.unlocked:hover {
+    transform: translateY(-3px);
+    border-color: #B84A5A;
+    box-shadow: 0 5px 18px rgba(184, 74, 90, .18);
+}
+
+.evidence-details {
+    margin-top: 28px;
+    padding: 25px;
+    text-align: center;
+    background: rgba(8, 5, 7, .65);
+    border: 1px solid rgba(184, 74, 90, .2);
+}
+
+.evidence-symbol {
+    color: #B84A5A;
+    font-size: 30px;
+}
+
+.evidence-details h3 {
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.evidence-details p {
+    color: #B88D92;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#inventory-close {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 20px;
+    color: #E8D9D5;
+    background: transparent;
+    border: 1px solid #8B172B;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-size: 10px;
+}
+
+#inventory-close:hover {
+    background: #48101C;
+}
+
+@media (max-width: 600px) {
+    .inventory-panel {
+        padding: 22px 15px;
+    }
+
+    .inventory-grid {
+        gap: 6px;
+    }
+
+    .evidence-slot {
+        font-size: 17px;
+    }
+}
+.owl-secret {
+    display: block;
+    width: fit-content;
+    margin: 12px 0 0 auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    line-height: 0;
+}
+
+.owl-secret .letter-owl {
+    margin: 0;
+}
+/* BARRA DE PROGRESSO — INVESTIGAÇÃO */
+
+.inventory-progress-track {
+    width: 100%;
+    height: 6px;
+    margin: -5px 0 25px;
+    overflow: hidden;
+    background: #10090C;
+    border: 1px solid rgba(184, 74, 90, .2);
+    border-radius: 10px;
+}
+
+#inventory-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #8B172B, #B84A5A);
+    box-shadow: 0 0 12px rgba(184, 74, 90, .5);
+    border-radius: inherit;
+    transition: width .5s ease;
+}
+#inventory-close {
+    position: sticky;
+    bottom: 12px;
+    z-index: 10;
+    width: min(100%, 300px);
+    padding: 15px 20px;
+    margin: 30px auto 10px;
+    color: #E8D9D5;
+    background: #48101C;
+    border: 1px solid #B84A5A;
+    border-radius: 4px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .5);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+/* FICHA DE EVIDÊNCIA — ARQUIVO CONFIDENCIAL */
+
+.evidence-details {
+    position: relative;
+    margin-top: 30px;
+    padding: 30px 24px;
+    text-align: center;
+    background:
+        linear-gradient(145deg, rgba(45, 15, 24, .9), rgba(12, 8, 10, .98));
+    border: 1px solid rgba(184, 74, 90, .4);
+    border-radius: 5px;
+    box-shadow: inset 0 0 30px rgba(184, 74, 90, .05);
+}
+
+.evidence-file-label {
+    display: inline-block;
+    padding: 6px 12px;
+    color: #B84A5A;
+    border: 1px solid rgba(184, 74, 90, .35);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.evidence-symbol {
+    display: grid;
+    place-items: center;
+    min-height: 100px;
+    margin: 20px auto;
+    color: #B84A5A;
+    font-size: 34px;
+}
+
+.evidence-detail-image {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(184, 74, 90, .25));
+}
+
+.evidence-details h3 {
+    color: #E8D9D5;
+    font-size: 19px;
+    letter-spacing: .5px;
+}
+
+.evidence-details p {
+    max-width: 480px;
+    margin: 12px auto 0;
+    color: #BFA5A8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+/* REVELAÇÃO DE NOVAS EVIDÊNCIAS */
+
+@keyframes evidenceReveal {
+    0% {
+        opacity: 0;
+        transform: scale(.75);
+        filter: brightness(2);
+        box-shadow: 0 0 30px rgba(184, 74, 90, .8);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.06);
+        filter: brightness(1.4);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+        box-shadow: 0 0 0 transparent;
+    }
+}
+
+.evidence-slot.new-evidence {
+    animation: evidenceReveal .8s ease-out;
+    border-color: #B84A5A;
+}
+/* SEGREDO — CADERNO MISTERIOSO */
+
+.deathnote-secret {
+    position: absolute;
+    top: -30px;
+    left: -25px;
+    z-index: 5;
+    width: 75px;
+    height: 90px;
+    margin: 0;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    opacity: .65;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.deathnote-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.deathnote-secret:hover,
+.deathnote-secret:focus-visible {
+    opacity: 1;
+    transform: translateY(-4px);
+    border-color: #B84A5A;
+    box-shadow: 0 0 18px rgba(184, 74, 90, .25);
+}
+/* DEATH NOTE — CENA SECRETA */
+
+.deathnote-scene {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    width: min(90%, 750px);
+    max-height: 85vh;
+    min-height: 500px;
+    margin: 0;
+    padding: 25px;
+    overflow-y: auto;
+    text-align: center;
+    color: #E8D9D5;
+    background:
+        radial-gradient(ellipse at center, #351019, #100609 75%);
+    border: 1px solid rgba(184, 74, 90, .6);
+    border-radius: 5px;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, .75);
+}
+
+.deathnote-scene-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #B84A5A;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#deathnote-exit {
+    color: #E8D9D5;
+    background: transparent;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.deathnote-table {
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+    margin-top: 20px;
+    background:
+        radial-gradient(ellipse, rgba(120, 35, 48, .2), transparent 65%);
+}
+
+.deathnote-book {
+    width: 145px;
+    height: 180px;
+    opacity: 0;
+    transform: translateY(-100px) rotate(-12deg);
+}
+
+.deathnote-book img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 15px #000);
+}
+
+.deathnote-scene-message {
+    color: #C18B91;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#deathnote-open {
+    margin-top: 22px;
+    padding: 13px 25px;
+    color: #E8D9D5;
+    background: #48101C;
+    border: 1px solid #B84A5A;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+/* ANIMAÇÃO DE QUEDA DO CADERNO */
+
+@keyframes deathnoteDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-180px) rotate(-25deg);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(12px) rotate(5deg);
+    }
+
+    82% {
+        transform: translateY(-6px) rotate(-2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.deathnote-book.fallen {
+    animation: deathnoteDrop 1.3s cubic-bezier(.2,.8,.3,1) forwards;
+}
+.deathnote-scene {
+    z-index: 99999;
+}
+/* ABERTURA DO CADERNO */
+
+.deathnote-table {
+    position: relative;
+}
+
+.deathnote-book.opened {
+    animation: deathnoteOpen .9s ease forwards;
+}
+
+@keyframes deathnoteOpen {
+    from {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: rotateY(-75deg) scale(.85);
+        opacity: .25;
+    }
+}
+
+.deathnote-page {
+    position: absolute;
+    width: min(85%, 360px);
+    min-height: 230px;
+    padding: 28px;
+    background: #e8dfc9;
+    color: #211b19;
+    border: 1px solid #9d8b70;
+    box-shadow: 0 12px 30px #000;
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity .7s ease, transform .7s ease;
+    pointer-events: none;
+}
+
+.deathnote-page.revealed {
+    opacity: 1;
+    transform: scale(1);
+}
+/* AJUSTE DA ABERTURA DO DEATH NOTE */
+
+.deathnote-table {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.deathnote-page {
+    top: 50%;
+    left: 50%;
+    width: min(85%, 360px);
+    height: 250px;
+    min-height: 250px;
+    box-sizing: border-box;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translate(-50%, -50%) scale(.8);
+}
+
+.deathnote-page.revealed {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.deathnote-book {
+    position: relative;
+    z-index: 2;
+    width: 145px;
+    height: 180px;
+    transform-origin: left center;
+}
+
+@keyframes deathnoteOpen {
+    from {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: rotateY(-125deg) scale(.9);
+        opacity: 1;
+    }
+}
+
+/* INTERAÇÃO DAS PÁGINAS DO DEATH NOTE */
+
+.deathnote-page input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 15px 0;
+    padding: 10px;
+    background: transparent;
+    color: #211b19;
+    border: none;
+    border-bottom: 1px solid #6e5b49;
+    outline: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+.deathnote-page input::placeholder {
+    color: #776b5e;
+}
+
+.deathnote-page button {
+    padding: 10px 16px;
+    background: #211b19;
+    color: #e8dfc9;
+    border: 1px solid #6e5b49;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.deathnote-page button:hover {
+    background: #4a171d;
+    border-color: #8f303c;
+}
+
+#deathnote-second-page {
+    animation: deathnoteTextReveal .8s ease;
+}
+
+#deathnote-response {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+@keyframes deathnoteTextReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CORREÇÃO DA INTERAÇÃO DO DEATH NOTE */
+
+.deathnote-page.revealed {
+    pointer-events: auto;
+    z-index: 3;
+}
+
+.deathnote-book.opened {
+    z-index: 1;
+}
+.deathnote-book.opened {
+    z-index: 1;
+}
+
+.deathnote-page.revealed {
+    z-index: 3;
+    pointer-events: auto;
+    background: #e8dfc9;
+}
+.deathnote-page {
+    overflow-y: auto;
+    padding: 24px;
+}
+
+/* LAYOUT DO DEATH NOTE ABERTO */
+
+.deathnote-table:has(.deathnote-book.opened) {
+    display: grid;
+    grid-template-columns: 180px minmax(250px, 360px);
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.deathnote-table:has(.deathnote-book.opened) .deathnote-book {
+    width: 180px;
+    height: 250px;
+    transform-origin: right center;
+}
+
+.deathnote-table:has(.deathnote-book.opened) .deathnote-page {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    margin: 0;
+    box-sizing: border-box;
+    transform: none;
+}
+
+.deathnote-table:has(.deathnote-book.opened) .deathnote-page.revealed {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 3;
+}
+
+/* ADAPTAÇÃO PARA TELAS PEQUENAS */
+
+@media (max-width: 600px) {
+    .deathnote-table:has(.deathnote-book.opened) {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .deathnote-table:has(.deathnote-book.opened) .deathnote-book {
+        display: none;
+    }
+
+    .deathnote-table:has(.deathnote-book.opened) .deathnote-page {
+        width: min(90%, 360px);
+        justify-self: center;
+    }
+}
+/* CENTRALIZAR A PÁGINA DO DEATH NOTE */
+
+.deathnote-table:has(.deathnote-book.opened) {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
+    justify-items: center;
+}
+
+.deathnote-table:has(.deathnote-book.opened) .deathnote-book {
+    display: none;
+}
+
+.deathnote-table:has(.deathnote-book.opened) .deathnote-page {
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+}
+
+/* REVELAÇÃO FINAL DO DEATH NOTE */
+
+#deathnote-third-page {
+    width: 100%;
+    animation: deathnoteTextReveal 1s ease;
+    text-align: center;
+}
+
+#deathnote-third-page h2 {
+    color: #641c25;
+    font-family: Georgia, serif;
+    margin-bottom: 18px;
+}
+
+#deathnote-third-page p {
+    line-height: 1.8;
+}
+
+#deathnote-investigate {
+    margin-top: 18px;
+    padding: 10px 16px;
+    background: #211b19;
+    color: #e8dfc9;
+    border: 1px solid #6e5b49;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#deathnote-investigate:hover {
+    background: #4a171d;
+    border-color: #8f303c;
+}
+
+/* GAARA — DEFESA ABSOLUTA */
+
+.gaara-secret {
+    position: absolute;
+    top: -30px;
+    right: -25px;
+    z-index: 5;
+    width: 65px;
+    height: 75px;
+    border: 1px solid rgba(190, 120, 65, .5);
+    border-radius: 50%;
+    background: #21150f;
+    color: #d99b62;
+    font-size: 30px;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+
+.gaara-secret:hover {
+    background: #694027;
+    box-shadow: 0 0 20px #b87945;
+}
+
+.gaara-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 25px;
+    background:
+        radial-gradient(circle at center, #50301c, #1a100d 65%, #080707);
+    color: #f0d5b4;
+}
+
+.gaara-content {
+    width: min(100%, 650px);
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid rgba(217, 155, 98, .4);
+    background: rgba(20, 12, 9, .92);
+    box-shadow: 0 0 50px rgba(0, 0, 0, .5);
+}
+
+.gaara-eyebrow {
+    color: #d99b62;
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.gaara-content h2 {
+    font-size: clamp(28px, 6vw, 44px);
+    color: #e5ad76;
+    letter-spacing: 3px;
+}
+
+.gaara-content h3 {
+    color: #d99b62;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.gaara-progress {
+    margin: 30px 0;
+    padding: 12px;
+    border-top: 1px solid rgba(217, 155, 98, .3);
+    border-bottom: 1px solid rgba(217, 155, 98, .3);
+}
+
+#gaara-progress {
+    color: #d99b62;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#gaara-question {
+    margin: 25px 0;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.gaara-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.gaara-option {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(217, 155, 98, .35);
+    background: #241710;
+    color: #f0d5b4;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.gaara-option:hover:not(:disabled) {
+    background: #694027;
+    border-color: #d99b62;
+}
+
+.gaara-option:disabled {
+    opacity: .7;
+    cursor: default;
+}
+
+.gaara-option.correct {
+    border-color: #d99b62;
+    background: #49321e;
+    color: #ffe0ad;
+}
+
+#gaara-feedback {
+    min-height: 48px;
+    color: #e5ad76;
+    line-height: 1.6;
+}
+
+#gaara-next {
+    margin-top: 15px;
+    padding: 14px 25px;
+    border: 1px solid #b87945;
+    background: #49301e;
+    color: #ffe0ad;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#gaara-next:hover {
+    background: #694027;
+}
+
+.gaara-exit {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    border: none;
+    background: transparent;
+    color: #f0d5b4;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+#gaara-result {
+    margin-top: 30px;
+    padding: 25px 15px;
+    border-top: 1px solid #b87945;
+}
+
+#gaara-result h3 {
+    color: #e5ad76;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 480px) {
+    .gaara-content {
+        padding: 35px 16px;
+    }
+
+    .gaara-option {
+        padding: 14px;
+        font-size: 13px;
+    }
+}
+
+.gaara-option:hover {
+    background: #694027;
+    transform: translateY(-5px);
+}
+
+.gaara-option:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.gaara-exit {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    border: none;
+    background: transparent;
+    color: #f0d5b4;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+#gaara-clue {
+    color: #d99b62;
+    min-height: 45px;
+}
+
+#gaara-progress {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+#gaara-result {
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 1px solid #b87945;
+    animation: gaaraReveal 1s ease;
+}
+
+#gaara-result h3 {
+    color: #e5ad76;
+    letter-spacing: 3px;
+}
+
+@keyframes gaaraReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .gaara-symbols {
+        gap: 10px;
+    }
+
+    .gaara-option {
+        width: 65px;
+        height: 65px;
+    }
+}
+/* SELO SECRETO — ASSOCIAÇÃO HUNTER */
+
+.hunter-secret {
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin: 22px 0 0 auto;
+    border: 1px solid #A78336;
+    background: rgba(167, 131, 54, 0.12);
+    color: #98712D;
+    font-size: 24px;
+    cursor: pointer;
+    clip-path: polygon(
+        25% 0,
+        75% 0,
+        100% 50%,
+        75% 100%,
+        25% 100%,
+        0 50%
+    );
+    transition: background 0.2s, color 0.2s;
+}
+
+.hunter-secret:hover {
+    background: #A78336;
+    color: #F0E3D6;
+}
+/* EXAME HUNTER */
+
+.hunter-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 25px;
+    background:
+        radial-gradient(circle at center, #254c3a, #10251d 65%, #070e0b);
+    color: #e8e2c8;
+}
+
+.hunter-content {
+    width: min(100%, 650px);
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid rgba(202, 170, 91, .5);
+    background: rgba(10, 25, 19, .95);
+    box-shadow: 0 0 50px rgba(0, 0, 0, .6);
+}
+
+#hunter-exit {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #e8e2c8;
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.hunter-content > p:first-child {
+    color: #c9aa5b;
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.hunter-content h2 {
+    color: #d8bd73;
+    letter-spacing: 3px;
+}
+
+#hunter-progress {
+    color: #c9aa5b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#hunter-question {
+    line-height: 1.7;
+}
+
+#hunter-options {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hunter-option,
+#hunter-next {
+    padding: 14px;
+    color: #e8e2c8;
+    background: #19372a;
+    border: 1px solid #9e874b;
+    cursor: pointer;
+}
+
+.hunter-option:hover,
+#hunter-next:hover {
+    background: #28533d;
+}
+
+.hunter-option:disabled {
+    cursor: default;
+}
+
+#hunter-feedback {
+    min-height: 24px;
+    color: #d8bd73;
+    margin-top: 20px;
+}
+
+/* LICENÇA HUNTER */
+
+.hunter-license {
+    max-width: 390px;
+    margin: 30px auto;
+    padding: 25px;
+    color: #23352b;
+    background: linear-gradient(135deg, #e8dfb9, #c5b77d);
+    border: 5px double #8d743b;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px #000;
+}
+
+.hunter-license > p:first-child {
+    color: #526344;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.hunter-license h2 {
+    color: #344b35;
+    font-size: 23px;
+}
+
+.hunter-license-symbol {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 20px auto;
+    border: 2px solid #8d743b;
+    border-radius: 50%;
+    font-size: 35px;
+    color: #8d743b;
+}
+
+.hunter-license h3 {
+    letter-spacing: 3px;
+}
+
+.hunter-license span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+/* NOVO VISUAL — LICENÇA HUNTER */
+
+.hunter-license {
+    position: relative;
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    grid-template-rows: 35px 1fr 30px;
+    gap: 8px 15px;
+    width: min(100%, 440px);
+    min-height: 230px;
+    margin: 30px auto;
+    padding: 15px;
+    overflow: hidden;
+    color: #171717;
+    background: linear-gradient(135deg, #fff, #e8e8e8);
+    border: 3px solid #222;
+    border-radius: 5px;
+    box-shadow: 0 12px 35px #000;
+}
+
+.hunter-license-header {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    border-bottom: 1px solid #777;
+    padding-bottom: 8px;
+}
+
+.hunter-license .hunter-license-symbol {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    place-items: center;
+    width: 95px;
+    height: 95px;
+    margin: auto;
+    border: 2px solid #333;
+    border-radius: 0;
+    color: #d52d35;
+    background: #f8f8f8;
+    font-size: 75px;
+    font-weight: bold;
+}
+
+.hunter-license-info {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    text-align: left;
+}
+
+.hunter-license-info h3 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.hunter-license-info p {
+    margin: 0 0 12px;
+    color: #315c83;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hunter-license-info span {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.hunter-license-footer {
+    grid-column: 1 / -1;
+    display: grid;
+    place-items: center;
+    margin: 0 -15px -15px;
+    color: white;
+    background: #315c83;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 420px) {
+    .hunter-license {
+        grid-template-columns: 80px 1fr;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .hunter-license .hunter-license-symbol {
+        width: 72px;
+        height: 72px;
+        font-size: 58px;
+    }
+
+    .hunter-license-info h3 {
+        font-size: 18px;
+    }
+}
+/* SÍMBOLO CENTRAL DA LICENÇA HUNTER */
+
+.hunter-license .hunter-license-symbol {
+    position: relative;
+    color: #202020;
+}
+
+.hunter-license .hunter-license-symbol span {
+    font-size: 82px;
+    line-height: 1;
+    font-weight: 900;
+    color: #202020;
+}
+
+.hunter-license .hunter-license-symbol::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #d52d35;
+    transform: rotate(45deg);
+    border: 1px solid #8f1720;
+}
+/* LICENÇA HUNTER — NOVO MODELO */
+
+.hunter-license {
+    display: flex;
+    flex-direction: column;
+    width: min(290px, 85vw);
+    min-height: 440px;
+    margin: 30px auto;
+    padding: 9px;
+    overflow: hidden;
+    background: #f5f5f5;
+    border: 3px solid #222;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px #000;
+    color: #111;
+}
+
+.hunter-license-top {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 210px;
+    padding: 30px 12px 12px;
+    background: #171717;
+}
+
+
+.hunter-emblem {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 210px;
+    max-width: 100%;
+    height: 135px;
+    background:
+        linear-gradient(#080808, #080808) 5% 15% / 27% 3px no-repeat,
+        linear-gradient(#080808, #080808) 68% 15% / 27% 3px no-repeat,
+        linear-gradient(#080808, #080808) 5% 85% / 27% 3px no-repeat,
+        linear-gradient(#080808, #080808) 68% 85% / 27% 3px no-repeat,
+        #f8f8f8;
+    overflow: hidden;
+}
+
+.hunter-emblem-left,
+.hunter-emblem-right {
+    position: absolute;
+    width: 16px;
+    height: 130px;
+    background: #080808;
+}
+
+.hunter-emblem-left {
+    left: 42%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(30deg);
+}
+
+.hunter-emblem-right {
+    left: 58%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+}
+
+.hunter-emblem-diamond {
+    position: absolute;
+    width: 72px;
+    height: 112px;
+    background: #c51e3a;
+    border: 3px solid #080808;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+
+.hunter-emblem-diamond {
+    position: absolute;
+    width: 58px;
+    height: 88px;
+    background: #c51e3a;
+    border: 3px solid #080808;
+    transform: rotate(45deg) scale(.75, 1);
+}
+
+.hunter-license-stripe {
+    width: 100%;
+    height: 55px;
+    background: #f5f5f5;
+    border: 2px solid #aaa;
+}
+
+.hunter-license-bottom {
+    flex: 1;
+    padding: 18px 12px;
+    text-align: center;
+    background: linear-gradient(#c6e5fa, #a9d5f1);
+}
+
+.hunter-license-bottom h3 {
+    margin: 0 0 10px;
+    color: #111;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.hunter-license-category {
+    margin: 8px 0;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hunter-license-registration {
+    margin: 10px 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.hunter-license-glyphs {
+    margin-top: 18px;
+    padding: 10px 4px;
+    border: 1px solid #555;
+    color: #171717;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+.hunter-license-footer {
+    margin-top: 15px;
+    color: #243e56;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+/* IMAGEM DA LICENÇA HUNTER */
+.hunter-license-image {
+    display: block;
+    width: min(340px, 85vw);
+    height: auto;
+    margin: 30px auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.45));
+}
+/* EMBLEMA SECRETO — SPIDER-MAN */
+
+.letter-decoration {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 70px;
+    background-image: url("/images/optimized/aranha-emblema.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    font-size: 0;
+    cursor: pointer;
+}
+/* ALERTA — SENTIDO-ARANHA */
+
+.letter-decoration.spider-sense {
+    animation: spider-alert 0.25s ease-in-out 5;
+    filter: drop-shadow(0 0 12px #e32636);
+}
+
+.letter-decoration.spider-sense::after {
+    content: "SENTIDO-ARANHA ATIVADO!";
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 230px;
+    color: #e32636;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+@keyframes spider-alert {
+    50% {
+        transform: scale(1.15);
+    }
+}
+/* SPIDER-MAN — PRIMEIRA PISTA */
+
+.art-moon.spider-clue {
+    cursor: pointer;
+}
+
+.art-moon.spider-clue::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    right: 12%;
+    bottom: 12%;
+    background-image: url("/images/optimized/aranha-emblema.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 0 5px #e32636);
+    opacity: 0.75;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.art-moon.spider-clue:hover::after {
+    opacity: 1;
+    transform: scale(1.2);
+}
+/* SPIDER-MAN — SEGUNDA PISTA */
+
+#deathnote-third-page p:last-child.spider-clue {
+    cursor: pointer;
+}
+
+#deathnote-third-page p:last-child.spider-clue::after {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    margin-left: 12px;
+    vertical-align: middle;
+    background-image: url("/images/optimized/aranha-emblema.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 0 5px #e32636);
+    opacity: 0.75;
+    transition: .2s ease;
+}
+
+#deathnote-third-page p:last-child.spider-clue:hover::after {
+    opacity: 1;
+    transform: scale(1.2);
+}
+/* SPIDER-MAN — TERCEIRA PISTA */
+
+#gaara-result h3.spider-clue {
+    cursor: pointer;
+}
+
+#gaara-result h3.spider-clue::after {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin-left: 12px;
+    vertical-align: middle;
+    background-image: url("/images/optimized/aranha-emblema.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 0 6px #e32636);
+    opacity: 0.8;
+    transition: .2s ease;
+}
+
+#gaara-result h3.spider-clue:hover::after {
+    opacity: 1;
+    transform: scale(1.2);
+}
+/* PALMEIRAS — PRIMEIRA PISTA */
+
+.art-rose.palmeiras-clue {
+    cursor: pointer;
+    transition: filter .3s ease, transform .3s ease;
+}
+
+.art-rose.palmeiras-clue::after {
+    content: "P";
+    position: absolute;
+    top: 8px;
+    right: -18px;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #087a42;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    opacity: .8;
+    box-shadow: 0 0 10px rgba(0, 160, 80, .5);
+}
+
+.art-rose.palmeiras-clue:hover {
+    filter: drop-shadow(0 0 12px #087a42);
+    transform: translate(-50%, -50%) scale(1.05);
+}
+/* AJUSTE — ÁREA CLICÁVEL DO PALMEIRAS */
+
+.art-rose.palmeiras-clue {
+    z-index: 3;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.letter-signature.palmeiras-clue {
+    cursor: pointer;
+}
+
+.letter-signature.palmeiras-clue::after {
+    content: "P";
+    display: inline-block;
+    margin-left: 8px;
+    color: #006437;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    font-style: normal;
+    opacity: 0.65;
+}
+
+.inventory-text strong.palmeiras-final-clue::after {
+    content: " P";
+    color: #16834a;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+#palmeiras-start,
+#palmeiras-start + form button {
+    background: #8b172b;
+    color: #fff1f3;
+    border: 1px solid #c34a61;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#palmeiras-start:hover,
+#palmeiras-start + form button:hover {
+    background: #ad213b;
+}
+
+#palmeiras-start + form:not([hidden]) {
+    max-width: 420px;
+    margin: 14px auto 0;
+    padding: 18px;
+    background: #160a10;
+    border: 1px solid #713044;
+    border-radius: 12px;
+    color: #f5e8eb;
+}
+
+#palmeiras-start + form input {
+    box-sizing: border-box;
+    width: min(100%, 260px);
+    padding: 10px 12px;
+    margin: 0 6px 8px 0;
+    background: #260e19;
+    color: #fff1f3;
+    border: 1px solid #9c4156;
+    border-radius: 8px;
+    font: inherit;
+}
+
+#palmeiras-start + form input:focus {
+    outline: 2px solid #e2788d;
+    outline-offset: 2px;
+}
+
+#palmeiras-start + form [role="status"] {
+    color: #ffacbc;
+}
+
+
+.planalto-button,
+.planalto-dialog button {
+    cursor: pointer;
+    color: #ffe5eb;
+    background: #38101c;
+    border: 1px solid #a83850;
+    border-radius: 10px;
+    padding: 10px 16px;
+}
+
+.planalto-button {
+    display: block;
+    margin: 12px auto;
+}
+
+.planalto-dialog {
+    width: min(85vw, 360px);
+    max-height: 85vh;
+    overflow: auto;
+    padding: 22px;
+    border: 1px solid #a83850;
+    border-radius: 18px;
+    background: #160a10;
+    color: #ffe5eb;
+    text-align: center;
+}
+
+.planalto-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.planalto-dialog img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.planalto-dialog small {
+    display: block;
+    margin: 12px 0;
+}
+
+.planalto-dialog a {
+    color: #ffacbc;
+}
+
+.planalto-dialog {
+    box-sizing: border-box;
+    margin: auto;
+}
+
+.planalto-dialog img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* Estrela da Operação do Planalto */
+.planalto-button {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    margin: 14px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffe8a0, #c58b22);
+    color: #351b08;
+    border: 2px solid #ffe3a0;
+    border-radius: 0;
+    clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%,
+        68% 57%, 79% 94%, 50% 72%,
+        21% 94%, 32% 57%, 2% 35%,
+        39% 35%
+    );
+    font-size: 29px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.planalto-button:hover {
+    transform: scale(1.12);
+    filter: brightness(1.2);
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+backups/
+*.bak
+*.save
+index.html]
+.env
+.env.*
+!.env.example
+
+# Arquivos originais e cópias antigas
+public/images/*.png
+public/images/*.jpg
+src/style.css.backup
+src/style.css]
