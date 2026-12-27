@@ -156,9 +156,9 @@ function renderInventory() {
         inventoryGrid.appendChild(slot);
     }
 
-    inventoryCounter.textContent = `${ids.length} / 36`;
+    inventoryCounter.textContent = `${ids.length} ${ids.length === 1 ? "descoberta" : "descobertas"}`;
     const progressFill = document.querySelector("#inventory-progress-fill");
-    progressFill.style.width = `${(ids.length / 36) * 100}%`;
+    progressFill.parentElement.style.display = "none";
 }
 
 function updateInventoryAccess() {
