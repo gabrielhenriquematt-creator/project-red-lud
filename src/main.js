@@ -127,45 +127,38 @@ function showEvidence(item) {
 function renderInventory() {
     inventoryGrid.innerHTML = "";
 
-    for (let i = 1; i <= 36; i++) {
-        const item = evidence[i];
+    const ids = Object.keys(evidence)
+        .filter(id => evidence[id])
+        .sort((a, b) => Number(a) - Number(b));
+
+    for (const id of ids) {
+        const item = evidence[id];
         const slot = document.createElement("button");
 
         slot.type = "button";
-        slot.classList.add("evidence-slot");
+        slot.classList.add("evidence-slot", "unlocked");
+        slot.dataset.evidenceId = id;
 
-        if (item) {
-            slot.classList.add("unlocked");
-            if (item.symbol?.startsWith("/")) {
-    const img = document.createElement("img");
-    img.src = item.symbol;
-    img.alt = item.name;
-    img.style.width = "65%";
-    img.style.height = "65%";
-    img.style.objectFit = "contain";
-    slot.appendChild(img);
-} else {
-    slot.textContent = item.symbol || "✦";
-}
-            slot.setAttribute("aria-label", item.name);
-
-            slot.addEventListener("click", () => {
-                showEvidence(item);
-            });
+        if (item.symbol?.startsWith("/")) {
+            const img = document.createElement("img");
+            img.src = item.symbol;
+            img.alt = item.name;
+            img.style.width = "65%";
+            img.style.height = "65%";
+            img.style.objectFit = "contain";
+            slot.appendChild(img);
         } else {
-            slot.textContent = "?";
-            slot.disabled = true;
-            slot.setAttribute("aria-label", `Espaço ${i} vazio`);
+            slot.textContent = item.symbol || "✦";
         }
 
+        slot.setAttribute("aria-label", item.name);
+        slot.addEventListener("click", () => showEvidence(item));
         inventoryGrid.appendChild(slot);
     }
 
-    const totalEvidence = Object.keys(evidence).length;
-inventoryCounter.textContent = `${totalEvidence} / 36`;
-
-const progressFill = document.querySelector("#inventory-progress-fill");
-progressFill.style.width = `${(totalEvidence / 36) * 100}%`;
+    inventoryCounter.textContent = `${ids.length} / 36`;
+    const progressFill = document.querySelector("#inventory-progress-fill");
+    progressFill.style.width = `${(ids.length / 36) * 100}%`;
 }
 
 function updateInventoryAccess() {
@@ -220,7 +213,7 @@ window.registerEvidence = function (id, name, description, symbol = "✦") {
 localStorage.setItem(EVIDENCE_KEY, JSON.stringify(evidence));
 renderInventory();
 
-const newSlot = inventoryGrid.children[id - 1];
+const newSlot = inventoryGrid.querySelector(`[data-evidence-id="${id}"]`);
 
 if (newSlot) {
     newSlot.classList.add("new-evidence");
